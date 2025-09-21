@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(uv pip show:*)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(uv pip:*)",
+      "Bash(uv run:*)"
     ],
     "deny": [],
     "ask": []

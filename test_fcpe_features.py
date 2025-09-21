@@ -287,7 +287,7 @@ class FCPEExperiments:
         if 'basic' in self.results:
             ax1 = fig.add_subplot(7, 1, 1)
             ax1.plot(time_axis[:len(self.results['basic'])], self.results['basic'], 'b-', linewidth=1)
-            ax1.set_title('基本的なピッチ推定')
+            ax1.set_title('Basic Pitch Estimation')
             ax1.set_ylabel('Frequency (Hz)')
             ax1.grid(True, alpha=0.3)
 
@@ -296,7 +296,7 @@ class FCPEExperiments:
             ax2 = fig.add_subplot(7, 1, 2)
             for decoder, f0 in self.results['decoder_comparison'].items():
                 ax2.plot(time_axis[:len(f0)], f0, label=decoder, linewidth=1)
-            ax2.set_title('デコーダーモード比較')
+            ax2.set_title('Decoder Mode Comparison')
             ax2.set_ylabel('Frequency (Hz)')
             ax2.legend()
             ax2.grid(True, alpha=0.3)
@@ -306,7 +306,7 @@ class FCPEExperiments:
             ax3 = fig.add_subplot(7, 1, 3)
             for threshold, f0 in self.results['threshold_comparison'].items():
                 ax3.plot(time_axis[:len(f0)], f0, label=f'threshold={threshold}', linewidth=1, alpha=0.7)
-            ax3.set_title('閾値パラメータの影響')
+            ax3.set_title('Threshold Parameter Impact')
             ax3.set_ylabel('Frequency (Hz)')
             ax3.legend()
             ax3.grid(True, alpha=0.3)
@@ -316,11 +316,11 @@ class FCPEExperiments:
             ax4 = fig.add_subplot(7, 1, 4)
             ax4.plot(time_axis[:len(self.results['interp_comparison']['without_interp'])],
                     self.results['interp_comparison']['without_interp'],
-                    'r-', label='補間なし', linewidth=1, alpha=0.7)
+                    'r-', label='without interp', linewidth=1, alpha=0.7)
             ax4.plot(time_axis[:len(self.results['interp_comparison']['with_interp'])],
                     self.results['interp_comparison']['with_interp'],
-                    'g-', label='補間あり', linewidth=1, alpha=0.7)
-            ax4.set_title('無声区間補間の効果')
+                    'g-', label='with interp', linewidth=1, alpha=0.7)
+            ax4.set_title('Unvoiced Interpolation Effect')
             ax4.set_ylabel('Frequency (Hz)')
             ax4.legend()
             ax4.grid(True, alpha=0.3)
@@ -329,9 +329,20 @@ class FCPEExperiments:
         if 'pitch_range_comparison' in self.results:
             ax5 = fig.add_subplot(7, 1, 5)
             for range_name, f0 in self.results['pitch_range_comparison'].items():
-                if '通常' in range_name or '広範囲' in range_name:
-                    ax5.plot(time_axis[:len(f0)], f0, label=range_name, linewidth=1, alpha=0.7)
-            ax5.set_title('ピッチ範囲制限の影響')
+                # Only plot normal and wide range for clarity
+                if 'normal' in range_name.lower() or 'wide' in range_name.lower() or '通常' in range_name or '広範囲' in range_name:
+                    # Convert Japanese labels to English
+                    label_en = range_name
+                    if '通常の人声' in range_name:
+                        label_en = 'Normal voice (80-880Hz)'
+                    elif '広範囲' in range_name:
+                        label_en = 'Wide range (50-2000Hz)'
+                    elif '狭範囲（女性）' in range_name:
+                        label_en = 'Narrow (female, 150-400Hz)'
+                    elif '狭範囲（男性）' in range_name:
+                        label_en = 'Narrow (male, 60-250Hz)'
+                    ax5.plot(time_axis[:len(f0)], f0, label=label_en, linewidth=1, alpha=0.7)
+            ax5.set_title('Pitch Range Limitation Effect')
             ax5.set_ylabel('Frequency (Hz)')
             ax5.legend()
             ax5.grid(True, alpha=0.3)
@@ -340,7 +351,7 @@ class FCPEExperiments:
         ax6 = fig.add_subplot(7, 1, 6)
         time_audio = np.arange(len(self.audio)) / self.sr
         ax6.plot(time_audio, self.audio, 'k-', linewidth=0.5, alpha=0.5)
-        ax6.set_title('元音声波形')
+        ax6.set_title('Original Audio Waveform')
         ax6.set_ylabel('Amplitude')
         ax6.set_xlabel('Time (s)')
         ax6.grid(True, alpha=0.3)
@@ -361,7 +372,7 @@ class FCPEExperiments:
             ax7_twin.set_ylabel('F0 (Hz)', color='c')
             ax7_twin.tick_params(axis='y', labelcolor='c')
 
-        ax7.set_title('スペクトログラムとピッチ')
+        ax7.set_title('Spectrogram with Pitch')
         ax7.set_xlabel('Time (s)')
         ax7.set_ylabel('Frequency (Hz)')
 
@@ -370,7 +381,7 @@ class FCPEExperiments:
         # 保存
         output_path = 'fcpe_experiments_results.png'
         plt.savefig(output_path, dpi=100)
-        print(f"\nグラフを保存しました: {output_path}")
+        print(f"\nGraph saved: {output_path}")
 
         plt.show()
 
