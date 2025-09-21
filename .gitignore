@@ -205,3 +205,22 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Audio files
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.mid
+*.midi
+
+# Test outputs
+fcpe_experiments_results.png
+test_results/
+
+# Generated images
+*.png
+*.jpg
+*.jpeg
